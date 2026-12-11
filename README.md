@@ -29,7 +29,9 @@ const util = require("./path/to/some/util.js");
 <% } %>
 ```
 
-CommonJS code can load it with `require("ejs-plus")` instead.
+ejs-plus is an ES module only. CommonJS code can load it with
+`require("ejs-plus")` on Node 20.19+ or 22.12+, which can `require()` an ES
+module directly.
 
 Template paths starting with `./` or `../` are relative to the file that calls
 `render()`.
@@ -38,7 +40,7 @@ Features:
 - use `require()` in EJS files
 - a better `include()` function with support for absolute, relative, and module
   paths
-- helpful errors messages via `ejs-lint`
+- helpful error messages via `ejs-lint`
 
 TODO:
 - [ ] async rendering
