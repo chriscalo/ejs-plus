@@ -1,6 +1,6 @@
 {
   "name": "ejs-plus",
-  "version": "0.0.4",
+  "version": "0.1.0",
   "description": "A utility for rendering EJS templates with enhancements.",
   "type": "module",
   "exports": {
@@ -21,8 +21,8 @@
   },
   "dependencies": {
     "caller": "^1.0.1",
-    "ejs": "^3.1.7",
-    "ejs-lint": "^1.2.2",
+    "ejs": "^3.1.10",
+    "ejs-lint": "^2.0.1",
     "ez-file": "^0.1.2"
   },
   "overrides": {
