@@ -1,6 +1,6 @@
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
 import {
   cpSync,
   mkdirSync,
@@ -101,8 +101,7 @@ function inFolder(folder, work) {
 function installPackedPackage(projectFolder) {
   cpSync(fixturesFolder, projectFolder, { recursive: true });
   
-  const tarballName = execFileSync(
-    "npm",
+  const tarballName = runNpm(
     ["pack", "--silent", "--pack-destination", projectFolder],
     { cwd: packageFolder, encoding: "utf8" },
   ).trim();
@@ -126,6 +125,21 @@ function installPackedPackage(projectFolder) {
       "junction",
     );
   }
+}
+
+// Runs npm without a shell where it can. Under npm test, npm_execpath names
+// npm's own JavaScript entry point, which Node runs on every platform. Run
+// directly, Windows offers only npm.cmd, which Node can start only in a shell.
+function runNpm(args, options) {
+  const npmScript = process.env.npm_execpath;
+  if (npmScript) {
+    return execFileSync(process.execPath, [npmScript, ...args], options);
+  }
+  if (process.platform === "win32") {
+    const command = ["npm", ...args].map((arg) => `"${arg}"`).join(" ");
+    return execSync(command, options);
+  }
+  return execFileSync("npm", args, options);
 }
 
 // Runs a fixture caller from the project folder rather than the caller's own
