@@ -2,23 +2,31 @@
   "name": "ejs-plus",
   "version": "0.0.4",
   "description": "A utility for rendering EJS templates with enhancements.",
-  "main": "dist/index.js",
+  "type": "module",
+  "main": "dist/index.cjs",
+  "exports": {
+    ".": {
+      "import": "./index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "index.js",
+    "dist"
+  ],
   "module": "index.js",
   "source": "index.js",
   "repository": "https://github.com/chriscalo/ejs-plus.git",
   "author": "Chris Calo <chris.calo@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "test": "ava --verbose",
-    "test:watch": "ava --watch --verbose",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
     "build": "microbundle --target=node --format=cjs",
     "build:watch": "microbundle watch --target=node --format=cjs",
     "dev": "run-p build:watch test:watch"
   },
   "devDependencies": {
-    "ava": "^3.15.0",
-    "chai": "^4.2.0",
-    "esm": "^3.2.25",
     "microbundle": "^0.15.1",
     "npm-run-all": "^4.1.5"
   },
@@ -27,12 +35,6 @@
     "ejs": "^3.1.7",
     "ejs-lint": "^1.2.2",
     "ez-file": "^0.1.2"
-  },
-  "ava": {
-    "require": [
-      "esm"
-    ],
-    "failWithoutAssertions": false
   },
   "overrides": {
     "npm-run-all": {

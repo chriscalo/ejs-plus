@@ -11,7 +11,7 @@ npm install ejs-plus
 Usage:
 
 ``` js
-const { render } = require("ejs-plus");
+import { render } from "ejs-plus";
 
 const html = render("./foo.ejs", {
   foo: "bar",
@@ -29,9 +29,15 @@ const util = require("./path/to/some/util.js");
 <% } %>
 ```
 
+CommonJS code can load it with `require("ejs-plus")` instead.
+
+Template paths starting with `./` or `../` are relative to the file that calls
+`render()`.
+
 Features:
 - use `require()` in EJS files
-- a better `include()` function with support for absolute, relative, and module paths
+- a better `include()` function with support for absolute, relative, and module
+  paths
 - helpful errors messages via `ejs-lint`
 
 TODO:
