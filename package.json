@@ -24,5 +24,11 @@
     "ejs": "^3.1.7",
     "ejs-lint": "^1.2.2",
     "ez-file": "^0.1.2"
+  },
+  "overrides": {
+    "acorn": "^7.1.1",
+    "jake": "^10.9.4",
+    "minimatch": "^5.1.8",
+    "brace-expansion": "^2.1.7"
   }
 }
