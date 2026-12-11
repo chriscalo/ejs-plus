@@ -1,4 +1,5 @@
-import { createRequireFromPath as createRequire } from "module";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
 import ejs from "ejs";
 import ejsLint from "ejs-lint";
 import caller from "caller";
@@ -6,7 +7,7 @@ import { file, resolve } from "ez-file";
 
 
 export function render(templatePath, data) {
-  const absolutePath = resolve(templatePath, caller());
+  const absolutePath = resolve(templatePath, toFilePath(caller()));
   const templateContent = file(absolutePath);
   
   try {
@@ -19,6 +20,14 @@ export function render(templatePath, data) {
     console.error(error);
     console.error(ejsLint(templateContent));
   }
+}
+
+// caller() gives an ES module's location as a file: URL, not a path.
+function toFilePath(location) {
+  if (location.startsWith("file:")) {
+    return fileURLToPath(location);
+  }
+  return location;
 }
 
 function createInclude(parentPath, data) {

@@ -1,4 +1,5 @@
-var module$1 = require('module');
+var node_module = require('node:module');
+var node_url = require('node:url');
 var ejs = require('ejs');
 var ejsLint = require('ejs-lint');
 var caller = require('caller');
@@ -11,18 +12,26 @@ var ejsLint__default = /*#__PURE__*/_interopDefaultLegacy(ejsLint);
 var caller__default = /*#__PURE__*/_interopDefaultLegacy(caller);
 
 function render(templatePath, data) {
-  const absolutePath = ezFile.resolve(templatePath, caller__default["default"]());
+  const absolutePath = ezFile.resolve(templatePath, toFilePath(caller__default["default"]()));
   const templateContent = ezFile.file(absolutePath);
   try {
     return ejs__default["default"].render(templateContent, {
       ...data,
-      require: module$1.createRequireFromPath(absolutePath),
+      require: node_module.createRequire(absolutePath),
       include: createInclude(absolutePath, data)
     });
   } catch (error) {
     console.error(error);
     console.error(ejsLint__default["default"](templateContent));
   }
+}
+
+// caller() gives an ES module's location as a file: URL, not a path.
+function toFilePath(location) {
+  if (location.startsWith("file:")) {
+    return node_url.fileURLToPath(location);
+  }
+  return location;
 }
 function createInclude(parentPath, data) {
   return function (includePath, includeData) {
