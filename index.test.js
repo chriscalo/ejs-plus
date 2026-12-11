@@ -10,6 +10,8 @@ import * as source from "./index.js";
 const require = createRequire(import.meta.url);
 const build = require("ejs-plus");
 
+const fixturesFolder = fileURLToPath(new URL("./fixtures/", import.meta.url));
+
 const entryPoints = [
   { description: "the ES module source", api: source },
   { description: "the CommonJS build", api: build },
@@ -26,8 +28,12 @@ for (const { description, api } of entryPoints) {
     });
     
     test("renders a template at a path relative to the caller", () => {
+      // Runs from another folder, where a path resolved against the working
+      // folder instead of this file would miss the template.
       const expected = "Hello, World!\n";
-      const actual = render("./fixtures/greeting.ejs", { name: "World" });
+      const actual = inFolder(fixturesFolder, () => {
+        return render("./fixtures/greeting.ejs", { name: "World" });
+      });
       assert.strictEqual(actual, expected);
     });
     
@@ -52,4 +58,15 @@ for (const { description, api } of entryPoints) {
       assert.strictEqual(actual, expected);
     });
   });
+}
+
+// Runs work with folder as the working folder, then restores the original.
+function inFolder(folder, work) {
+  const originalFolder = process.cwd();
+  process.chdir(folder);
+  try {
+    return work();
+  } finally {
+    process.chdir(originalFolder);
+  }
 }
