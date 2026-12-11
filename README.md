@@ -43,3 +43,11 @@ TODO:
 
 [ejs-site]: https://ejs.co
 [express-engines]: https://expressjs.com/en/advanced/developing-template-engines.html
+
+**Project tier:** agent-merged. See [Project Tiers][project-tiers].
+
+**Repository rules:** agents never turn off, weaken or bypass this repository’s
+rules or settings. Only the owner turns a rule off, by hand, as the escape
+hatch.
+
+[project-tiers]: https://chriscalo.github.io/dev-skills/skills/dev-workflow/project-tiers
