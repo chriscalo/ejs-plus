@@ -5,8 +5,6 @@ A utility for rendering [EJS templates][ejs-site] with enhancements.
 Installation:
 
 ``` sh
-yarn add ejs-plus
-# or
 npm install ejs-plus
 ```
 
