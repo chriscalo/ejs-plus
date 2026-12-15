@@ -29,9 +29,9 @@ const util = require("./path/to/some/util.js");
 <% } %>
 ```
 
-ejs-plus is an ES module only and needs Node 24.14 or later. CommonJS code can
-load it with `require("ejs-plus")`, since that Node can `require()` an ES module
-directly.
+ejs-plus is an ES module only and needs Node 24.14 or later (25.4 or later on
+Node 25). CommonJS code can load it with `require("ejs-plus")`, since those
+releases can `require()` an ES module directly.
 
 Template paths starting with `./` or `../` are relative to the file that calls
 `render()`.
