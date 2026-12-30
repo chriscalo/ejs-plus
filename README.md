@@ -40,7 +40,7 @@ Features:
 - use `require()` in EJS files
 - a better `include()` function with support for absolute, relative, and module
   paths
-- helpful error messages via `ejs-lint`
+- helpful syntax error messages for broken templates
 
 TODO:
 - [ ] async rendering

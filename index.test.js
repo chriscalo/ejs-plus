@@ -56,6 +56,45 @@ describe("render()", () => {
     const actual = render("./fixtures/shout.ejs", { word: "hello" });
     assert.strictEqual(actual, expected);
   });
+
+  test("treats option-named data keys as data, not ejs options", () => {
+    const expected = "Hello, World!\n";
+    const actual = render("./fixtures/greeting.ejs", {
+      name: "World",
+      delimiter: "?",
+    });
+    assert.strictEqual(actual, expected);
+  });
+
+  test("logs a syntax error for a template with an unclosed block", (t) => {
+    const errorLog = t.mock.method(console, "error", () => {});
+    const actual = render("./fixtures/broken.ejs", { ok: true });
+    assert.strictEqual(actual, undefined);
+    assert.strictEqual(errorLog.mock.callCount(), 2);
+
+    const lintError = errorLog.mock.calls[1].arguments[0];
+    assert.ok(lintError instanceof SyntaxError);
+    assert.match(lintError.stack, /broken\.ejs:4\b/);
+  });
+
+  test("logs a syntax error pointing to the line of a broken expression", (t) => {
+    const errorLog = t.mock.method(console, "error", () => {});
+    const actual = render("./fixtures/broken-expression.ejs", { value: 1 });
+    assert.strictEqual(actual, undefined);
+    assert.strictEqual(errorLog.mock.callCount(), 2);
+
+    const lintError = errorLog.mock.calls[1].arguments[0];
+    assert.ok(lintError instanceof SyntaxError);
+    assert.match(lintError.stack, /broken-expression\.ejs:2\b/);
+  });
+
+  test("does not log a syntax error when a valid template throws at runtime", (t) => {
+    const errorLog = t.mock.method(console, "error", () => {});
+    const actual = render("./fixtures/runtime-error.ejs", {});
+    assert.strictEqual(actual, undefined);
+    assert.strictEqual(errorLog.mock.callCount(), 1);
+    assert.ok(errorLog.mock.calls[0].arguments[0] instanceof ReferenceError);
+  });
 });
 
 // Installs the npm pack tarball in a separate project folder, so these tests
